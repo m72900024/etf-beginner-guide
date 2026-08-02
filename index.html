@@ -186,6 +186,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--ink);}
 .trap p{margin:0;font-size:15.5px;color:var(--muted);}
 .trap .eg{margin-top:10px;font-size:15px;color:var(--ink);}
 
+.tiny{font-size:12.5px;color:var(--muted);letter-spacing:.02em;}
 .src{font-size:13.5px;color:var(--muted);font-style:normal;}
 .src::before{content:"◦ ";}
 
@@ -382,19 +383,20 @@ footer p{margin:0 0 10px;}
     <div class="cards" style="grid-template-columns:1fr;">
       <div class="card">
         <div class="tag">指標一</div>
-        <h3>KD ＝ 看週期（季節）</h3>
+        <h3>KD ＝ 看位置（季節）</h3>
         <p>
-          KD 算的是股價多空循環的<b>時間週期</b>。它像是在告訴你現在是什麼季節：
+          KD 算的是<b>今天的收盤價，站在最近這段期間「最高到最低」的哪個位置</b>。
+          愈接近區間頂端，數字愈高。它像是在告訴你現在是什麼季節：
           是準備發芽的春天（起漲），還是萬物凋零的冬天（下跌）。
           它回答的是「<b>現在走到循環的哪個位置</b>」。
         </p>
       </div>
       <div class="card">
         <div class="tag">指標二</div>
-        <h3>RSI ＝ 看強弱（時速表）</h3>
+        <h3>RSI ＝ 看力道（時速表）</h3>
         <p>
-          RSI 反應的是股價漲跌的<b>速度</b>。它像車上的時速表：
-          現在是飆得太快（過熱，隨時可能失控），還是跌得太慘（超跌，可能反彈）。
+          RSI 算的是<b>這段期間「上漲的力道」和「下跌的力道」誰比較大</b>。
+          它像車上的時速表：現在是飆得太快（過熱，隨時可能失控），還是跌得太慘（超跌，可能反彈）。
           它回答的是「<b>現在的力道是不是已經到極限</b>」。
         </p>
       </div>
@@ -405,7 +407,81 @@ footer p{margin:0 0 10px;}
       <p>季節告訴你現在該不該出門，時速表告訴你現在踩油門還是踩煞車。
       只看其中一個，都容易做出「時機對但太急」或「不急但方向錯」的決定。</p>
     </div>
-    <p class="src">出處：岱爺秘技 1、3、4</p>
+
+    <h3 style="font-size:21px;margin-top:44px;">一張表看完差異</h3>
+    <div class="scroll-x">
+    <table class="tbl">
+      <tr><th style="width:22%"></th><th style="width:39%">KD</th><th style="width:39%">RSI</th></tr>
+      <tr>
+        <td><b>全名</b></td>
+        <td>隨機指標<br><span class="tiny">Stochastic Oscillator</span></td>
+        <td>相對強弱指標<br><span class="tiny">Relative Strength Index</span></td>
+      </tr>
+      <tr>
+        <td><b>在量什麼</b></td>
+        <td>收盤價在「近 N 日<b>最高～最低</b>」區間的<b>相對位置</b></td>
+        <td>近 N 日<b>漲的力道</b>佔「漲＋跌」總力道的<b>比例</b></td>
+      </tr>
+      <tr>
+        <td><b>幾條線</b></td>
+        <td><b>兩條</b>：K（快）、D（慢）</td>
+        <td><b>一條</b></td>
+      </tr>
+      <tr>
+        <td><b>怎麼給訊號</b></td>
+        <td>看兩條線<b>交叉</b>：黃金交叉（多）／死亡交叉（空）</td>
+        <td>看<b>數值本身</b>：進不進極端區、有沒有再創高／再破低、有沒有背離</td>
+      </tr>
+      <tr>
+        <td><b>台股常用參數</b></td>
+        <td>9 日</td>
+        <td>5 日、10 日（國際慣用 14 日）</td>
+      </tr>
+      <tr>
+        <td><b>一句話</b></td>
+        <td>你現在<b>站在哪</b></td>
+        <td>你現在<b>還有沒有力</b></td>
+      </tr>
+    </table>
+    </div>
+
+    <h3 style="font-size:21px;margin-top:44px;">最關鍵的一個差異：KD 的訊號一定比較慢</h3>
+    <p>
+      這是新手最該記住的一點，而且它是<b>算法決定的、不是誰的意見</b>：
+    </p>
+    <p>
+      KD 要<b>兩條線交叉</b>才算數。而慢線 D 是把快線 K 再平均一次算出來的——
+      也就是說 D 被「多磨了一層」。等到 K 和 D 真的交叉，價格通常已經動一段了。
+      RSI 只有一條線，數值一轉頭你就看得到，不用等任何交叉。
+    </p>
+
+    <div class="callout">
+      <strong>所以實戰上這樣分工</strong>
+      <p><b>RSI 負責「先預警」</b>——它先喊「力道沒了」。</p>
+      <p><b>KD 負責「後確認」</b>——它慢，但慢代表雜訊少，交叉出現時方向比較確定。</p>
+    </div>
+
+    <div class="callout warn">
+      <strong>兩個打架的時候，聽誰的？</strong>
+      <p>最常見的狀況是<b>做頭</b>：RSI 已經從九十幾直接摔下來、而且再也創不了新高，
+      但 KD 還沒死亡交叉、看起來還在多方。</p>
+      <p>這時候<b>以 RSI 為準，先減碼</b>。因為等月 KD 死叉才動，往往已經晚了一個月、也已經跌一段了。
+      反過來在<b>抄底</b>時也一樣：急殺行情中 RSI 會比 KD 更快掉到暴低區。</p>
+    </div>
+
+    <h3 style="font-size:21px;margin-top:44px;">新手最常搞混的兩件事</h3>
+    <div class="trap">
+      <h3>混淆一：以為「數字高＝該賣」</h3>
+      <p>兩個指標都會<b>鈍化</b>——強勢股的 KD 可以卡在 80 以上一路噴，弱勢股的 RSI 可以卡在 20 以下一路跌。
+      數字到極端<b>不等於</b>轉折已經發生，只代表「進入該警戒的區域」。真正的訊號是<b>從極端區轉頭</b>那一下。</p>
+    </div>
+    <div class="trap">
+      <h3>混淆二：拿不同天數的兩個指標比快慢</h3>
+      <p>台股看盤軟體的 RSI 常預設 5 日或 10 日，KD 卻是 9 日。天數不一樣，快慢當然不一樣。
+      要比較兩者，先確認你看的是<b>同一個週期</b>（都是日線、或都是月線），而且心裡有數它們的天數設定不同。</p>
+    </div>
+
+    <p class="src">出處：岱爺秘技 1、3、4、9、30；公式與參數另經公開資料查證（見頁尾）</p>
   </div>
 </section>
 
@@ -572,7 +648,12 @@ footer p{margin:0 0 10px;}
 
 <footer>
   <div class="wrap">
-    <p><b>內容來源</b>｜整理自 CMoney 股市爆料同學會「岱爺秘技」系列 49 集，集數標註於各章末。比喻與編排為本頁作者所加。</p>
+    <p><b>內容來源</b>｜主要整理自 CMoney 股市爆料同學會「岱爺秘技」系列 49 集，集數標註於各章末。比喻與編排為本頁作者所加。</p>
+    <p><b>指標公式與參數查證</b>｜KD／RSI 的計算方式、線數與台股常用參數，另參考
+      <a href="https://rich01.com/what-is-kd-indicator/" target="_blank" rel="noopener">Mr.Market 市場先生：KD 指標教學</a>、
+      <a href="https://rich01.com/rsi-index-review/" target="_blank" rel="noopener">Mr.Market 市場先生：RSI 教學</a> 與
+      <a href="https://zh.wikipedia.org/zh-tw/%E9%9A%8F%E6%9C%BA%E6%8C%87%E6%A0%87" target="_blank" rel="noopener">維基百科：隨機指標</a>。
+      本頁「KD 訊號較慢」的說明，依據的是 D 線經二次平滑、且需等待交叉成立這項算法特性。</p>
     <p><b>免責聲明</b>｜本頁為個人學習筆記與觀念分享，<b>不構成任何投資建議</b>。文中提及的指標門檻、篩選條件與配息組合方式，皆為原課程之教學範例，不保證未來績效。ETF 的配息政策、成分股與殖利率會隨時間變動，實際投資前請自行至發行機構或券商查證最新資料。投資有風險，盈虧請自負。</p>
   </div>
 </footer>
