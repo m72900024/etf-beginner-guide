@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>先從 ETF 開始 — 給新手的第一堂投資課</title>
+<meta name="description" content="給完全沒買過股票的朋友：為什麼先買 ETF、ETF 有哪幾種、以及進出場最該先學會的兩個指標 KD 與 RSI。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3;
+  --paper:#FFFFFF;
+  --ink:#2C2A26;
+  --muted:#6E675B;
+  --line:#E4DCCE;
+  --green:#4A7C59;
+  --green-soft:#EAF1EA;
+  --red:#B5483D;
+  --red-soft:#F8EBE8;
+  --gold:#C08E2E;
+  --gold-soft:#FAF1DC;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:72px;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:17px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:'Noto Serif TC',Georgia,serif;line-height:1.4;letter-spacing:.01em;}
+img{max-width:100%;display:block;}
+a{color:var(--green);}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,248,243,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;padding:12px 20px;
+  display:flex;gap:6px;align-items:center;overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-brand{font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;white-space:nowrap;margin-right:14px;}
+.nav-inner a{
+  font-size:14px;color:var(--muted);text-decoration:none;
+  padding:5px 11px;border-radius:20px;white-space:nowrap;transition:.15s;
+}
+.nav-inner a:hover{background:var(--green-soft);color:var(--green);}
+
+/* ---------- layout ---------- */
+.wrap{max-width:780px;margin:0 auto;padding:0 22px;}
+section{padding:66px 0;border-bottom:1px solid var(--line);}
+section:last-of-type{border-bottom:none;}
+.eyebrow{
+  font-size:13px;letter-spacing:.16em;color:var(--gold);
+  font-weight:700;margin-bottom:10px;
+}
+h2{font-size:30px;margin:0 0 8px;}
+.lede{color:var(--muted);font-size:17px;margin:0 0 30px;}
+
+/* ---------- hero ---------- */
+header.hero{
+  padding:74px 0 60px;
+  border-bottom:1px solid var(--line);
+}
+header.hero h1{
+  font-size:clamp(30px,5.6vw,46px);
+  margin:0 0 18px;letter-spacing:-.01em;
+}
+header.hero .sub{font-size:18px;color:var(--muted);max-width:36em;margin:0 0 28px;}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;
+}
+.pill{
+  background:var(--paper);border:1px solid var(--line);
+  padding:6px 14px;border-radius:20px;font-size:13.5px;color:var(--muted);
+}
+
+/* ---------- figure ---------- */
+figure{margin:0 0 30px;}
+figure img{
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+figcaption{
+  font-size:14px;color:var(--muted);margin-top:10px;text-align:center;
+}
+
+/* ---------- cards ---------- */
+.cards{display:grid;gap:16px;margin:26px 0;}
+@media(min-width:700px){.cards.three{grid-template-columns:repeat(3,1fr);}}
+.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px;
+}
+.card h3{margin:0 0 4px;font-size:19px;}
+.card .tag{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.08em;}
+.card p{margin:10px 0 0;font-size:15.5px;color:var(--muted);line-height:1.75;}
+.card .who{
+  margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:14.5px;
+}
+.card .who b{color:var(--ink);}
+
+/* ---------- callout ---------- */
+.callout{
+  border-left:4px solid var(--green);
+  background:var(--green-soft);
+  padding:18px 22px;border-radius:0 var(--radius) var(--radius) 0;
+  margin:26px 0;font-size:16px;
+}
+.callout.warn{border-left-color:var(--red);background:var(--red-soft);}
+.callout.note{border-left-color:var(--gold);background:var(--gold-soft);}
+.callout strong{display:block;margin-bottom:4px;}
+.callout p{margin:0;}
+.callout p + p{margin-top:8px;}
+
+/* ---------- table ---------- */
+.tbl{width:100%;border-collapse:collapse;margin:24px 0;font-size:15.5px;background:var(--paper);}
+.tbl th,.tbl td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;}
+.tbl th{background:#F5F0E7;font-weight:700;font-size:14.5px;}
+.tbl td b{color:var(--ink);}
+.scroll-x{overflow-x:auto;}
+
+/* ---------- gauge ---------- */
+.gauge-box{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 24px 22px;margin:28px 0;
+}
+.gauge-track{
+  position:relative;height:26px;border-radius:13px;margin:10px 0 6px;
+  background:linear-gradient(90deg,
+    #2F6B45 0%, #2F6B45 20%,
+    #7FA98A 20%, #7FA98A 30%,
+    #DCD5C6 30%, #DCD5C6 80%,
+    #D08F6B 80%, #D08F6B 90%,
+    #A9382D 90%, #A9382D 100%);
+}
+.gauge-ticks{
+  display:flex;font-size:12.5px;color:var(--muted);
+  justify-content:space-between;margin-bottom:18px;
+}
+input[type=range]{width:100%;margin:0;accent-color:var(--ink);}
+.gauge-read{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+}
+.gauge-num{font-family:'Noto Serif TC',serif;font-size:40px;font-weight:700;line-height:1;}
+.gauge-verdict{font-size:17px;font-weight:700;}
+.gauge-advice{font-size:15px;color:var(--muted);width:100%;margin-top:4px;}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding:0;margin:24px 0;}
+.check li{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;margin-bottom:9px;
+}
+.check label{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 16px;cursor:pointer;font-size:16px;
+}
+.check input{margin-top:6px;width:17px;height:17px;accent-color:var(--green);flex-shrink:0;}
+.check input:checked + span{color:var(--muted);text-decoration:line-through;}
+
+/* ---------- traps ---------- */
+.trap{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin-bottom:14px;
+}
+.trap h3{margin:0 0 6px;font-size:18px;color:var(--red);}
+.trap p{margin:0;font-size:15.5px;color:var(--muted);}
+.trap .eg{margin-top:10px;font-size:15px;color:var(--ink);}
+
+.src{font-size:13.5px;color:var(--muted);font-style:normal;}
+.src::before{content:"◦ ";}
+
+footer{
+  padding:44px 0 60px;font-size:14px;color:var(--muted);
+  border-top:1px solid var(--line);
+}
+footer p{margin:0 0 10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">先從 ETF 開始</span>
+    <a href="#why">為什麼先買 ETF</a>
+    <a href="#types">ETF 三種類型</a>
+    <a href="#monthly">月月領息</a>
+    <a href="#pick">怎麼挑</a>
+    <a href="#kdrsi">KD 與 RSI</a>
+    <a href="#numbers">數字門檻</a>
+    <a href="#trade">進場出場</a>
+    <a href="#traps">新手地雷</a>
+    <a href="#recap">總結</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">給完全沒買過股票的朋友</div>
+    <h1>先別急著挑股票<br>你的第一步應該是 ETF</h1>
+    <p class="sub">
+      這一頁不談怎麼一夜致富。它只回答三個問題：<b>第一筆錢該買什麼</b>、<b>有哪幾種可以選</b>、
+      以及<b>什麼時候買、什麼時候賣</b>。看完大約 15 分鐘，你就有一套可以自己動手的判斷流程。
+    </p>
+    <div class="hero-meta">
+      <span class="pill">閱讀時間約 15 分鐘</span>
+      <span class="pill">零基礎可讀</span>
+      <span class="pill">內容整理自「岱爺秘技」49 集</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 1 ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">第一課</div>
+    <h2>為什麼新手要先買 ETF，不要先買個股</h2>
+    <p class="lede">因為你現在還看不懂財報，也還分不出哪個產業正在被殺價競爭。</p>
+
+    <figure>
+      <img src="assets/hero-basket.jpg" alt="一籃各式水果，對比旁邊一顆有斑點的單顆蘋果">
+      <figcaption>買個股＝押一顆蘋果；買 ETF＝買一整籃水果</figcaption>
+    </figure>
+
+    <p>
+      買個股，等於把錢押在<b>一家公司</b>身上。這家公司的老闆做錯決定、產業被中國低價競爭打垮、
+      或是財報藏了你看不懂的地雷，你的錢就跟著陪葬。
+    </p>
+    <p>
+      ETF 則是一個「<b>綜合水果籃</b>」——由專業經理人或固定規則，一次幫你買進一整籃公司。
+      更關鍵的是：<b>籃子裡的水果爛了，機制會自動把它換掉</b>。某家成分公司營收衰退、體質變差，
+      下次調整成分股時就會被剔除，換上更好的進來。你不需要自己盯。
+    </p>
+
+    <div class="callout">
+      <strong>一句話總結</strong>
+      <p>新手最大的風險不是「賺得慢」，是「踩到一顆爛蘋果就出局」。ETF 用分散把這個風險先拿掉，讓你有機會活到學會的那一天。</p>
+    </div>
+    <p class="src">出處：岱爺秘技 36（好的存股標的選股方法）</p>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="types">
+  <div class="wrap">
+    <div class="eyebrow">第二課</div>
+    <h2>ETF 有三種，先搞清楚你要哪一種</h2>
+    <p class="lede">選錯類型，比選錯標的更麻煩——因為你會用錯的期待去看它的表現。</p>
+
+    <div class="cards three">
+      <div class="card">
+        <div class="tag">類型 A</div>
+        <h3>市值型</h3>
+        <p>買下全台灣市值最大的那幾十間公司，台積電佔比很高。它基本上就是「台灣經濟的縮影」。</p>
+        <div class="who"><b>適合：</b>看好台灣長期發展、想賺長線大波段<b>價差</b>的人。配息不是重點。</div>
+      </div>
+      <div class="card">
+        <div class="tag">類型 B</div>
+        <h3>高股息型</h3>
+        <p>專挑配息穩定、殖利率高的公司。股價波動通常比市值型溫和，但長期漲幅也比較有限。</p>
+        <div class="who"><b>適合：</b>想要每季、甚至每月有<b>穩定現金流</b>，規劃退休或補貼生活費的人。</div>
+      </div>
+      <div class="card">
+        <div class="tag">類型 C</div>
+        <h3>主動式 / 產業型</h3>
+        <p>經理人主動操盤，專挑預估獲利高成長的科技股。上漲快，下跌也快。</p>
+        <div class="who"><b>適合：</b>想賺超額報酬、而且<b>扛得住大幅波動</b>的人。新手不建議當第一檔。</div>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <strong>最容易犯的錯：用錯的尺去量</strong>
+      <p>拿「殖利率高不高」去嫌棄市值型 ETF，或拿「今年漲多少」去嫌棄高股息 ETF —— 兩個都是量錯了。
+      <b>先確定你買它是為了什麼，再決定用什麼標準檢查它。</b></p>
+    </div>
+    <p class="src">出處：岱爺秘技 36、41、42</p>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="monthly">
+  <div class="wrap">
+    <div class="eyebrow">第三課</div>
+    <h2>把「季配」組成「月月領」</h2>
+    <p class="lede">大部分高股息 ETF 是一季配一次。挑配息月份錯開的三檔，就變成每個月都有錢進來。</p>
+
+    <figure>
+      <img src="assets/monthly.jpg" alt="月曆上每一格都放著一枚金幣">
+      <figcaption>三檔錯開配息月份 → 12 個月都不空手</figcaption>
+    </figure>
+
+    <p>原理很單純：季配息 ETF 一年配 4 次，而不同 ETF 配息的月份不一樣。把三檔配息月份互補的湊在一起：</p>
+
+    <div class="scroll-x">
+    <table class="tbl">
+      <tr><th style="width:32%">組合位置</th><th>配息月份</th></tr>
+      <tr><td><b>第一檔</b></td><td>1、4、7、10 月</td></tr>
+      <tr><td><b>第二檔</b></td><td>2、5、8、11 月</td></tr>
+      <tr><td><b>第三檔</b></td><td>3、6、9、12 月</td></tr>
+    </table>
+    </div>
+
+    <p>
+      三檔加起來，一年 12 個月每個月都有一檔在配。岱爺秘技 42 附了一張 Excel 配置表，
+      只要填入你買的張數和股價，就會自動算出「每個月大概能領多少」。
+      課程裡舉的例子是：投入約 <b>114 萬</b>，可以做到平均<b>每月領 1 萬</b>左右的被動收入。
+    </p>
+
+    <div class="callout warn">
+      <strong>務必自己再查一次</strong>
+      <p>ETF 的配息月份、配息頻率<b>會被發行商調整</b>，過去的殖利率也不保證未來。
+      要照這個方法組合前，請到發行投信官網或券商 App 確認每一檔<b>當前</b>的配息月份，不要照著舊資料買。</p>
+    </div>
+    <p class="src">出處：岱爺秘技 42（創造 ETF 每月配息資金配置表）</p>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="pick">
+  <div class="wrap">
+    <div class="eyebrow">第四課</div>
+    <h2>怎麼挑：看它「過去 10 年」有沒有準時交租</h2>
+    <p class="lede">一年配得好不算本事，連續十年配得好才是體質。</p>
+
+    <p>
+      挑存股標的最低標準：<b>過去 10 年的平均現金殖利率，穩定落在 5%～10% 之間</b>。
+    </p>
+    <p>
+      這就像找房客。你不會因為某個人這個月準時交租就把房子租他十年——
+      你要看的是他<b>連續十年</b>有沒有每個月都準時交出一筆豐厚的租金。
+      能連十年穩定配 5% 以上的公司，代表它的獲利引擎是真的穩，不是靠一年運氣好。
+    </p>
+
+    <div class="callout">
+      <strong>實際怎麼查（岱爺示範的方法）</strong>
+      <p>下載免費的「籌碼 K 線」App → 右上角<b>選股</b> → 齒輪<b>編輯條件</b> → 選<b>基本面</b> → 勾選「近 10 年現金殖利率大於 5%」。</p>
+      <p>系統會自動篩出一份名單（示範時約二十多檔）。這份名單就是你的<b>候選池</b>，不是買進清單。</p>
+    </div>
+
+    <p>
+      <b>進階一點的玩法（秘技 46）：抄 ETF 的作業。</b>
+      ETF 的選股規則很嚴格，能被選進成分股的通常已經是好公司。
+      打開某檔 ETF 的成分股清單，去看這些公司「明年的預估獲利」——
+      如果有一檔明年獲利會大成長、但現在股價還趴在低檔，你可以先卡位；
+      等未來 ETF 的定期買盤或外資進場，就會有人幫你把股價抬上去。
+    </p>
+    <p class="src">出處：岱爺秘技 41（10 年殖利率篩選）、46（用 ETF 找未來低價好股）</p>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="kdrsi">
+  <div class="wrap">
+    <div class="eyebrow">第五課</div>
+    <h2>KD 和 RSI：新手只要先學會這兩個</h2>
+    <p class="lede">技術分析有上百種指標。對新手來說，先把這兩個弄懂，其他都可以慢慢再說。</p>
+
+    <figure>
+      <img src="assets/kd-rsi.jpg" alt="左邊是樹的四季循環，右邊是汽車時速表">
+      <figcaption>KD 看「現在是什麼季節」，RSI 看「現在開多快」</figcaption>
+    </figure>
+
+    <div class="cards" style="grid-template-columns:1fr;">
+      <div class="card">
+        <div class="tag">指標一</div>
+        <h3>KD ＝ 看週期（季節）</h3>
+        <p>
+          KD 算的是股價多空循環的<b>時間週期</b>。它像是在告訴你現在是什麼季節：
+          是準備發芽的春天（起漲），還是萬物凋零的冬天（下跌）。
+          它回答的是「<b>現在走到循環的哪個位置</b>」。
+        </p>
+      </div>
+      <div class="card">
+        <div class="tag">指標二</div>
+        <h3>RSI ＝ 看強弱（時速表）</h3>
+        <p>
+          RSI 反應的是股價漲跌的<b>速度</b>。它像車上的時速表：
+          現在是飆得太快（過熱，隨時可能失控），還是跌得太慘（超跌，可能反彈）。
+          它回答的是「<b>現在的力道是不是已經到極限</b>」。
+        </p>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <strong>兩個一起看才有意義</strong>
+      <p>季節告訴你現在該不該出門，時速表告訴你現在踩油門還是踩煞車。
+      只看其中一個，都容易做出「時機對但太急」或「不急但方向錯」的決定。</p>
+    </div>
+    <p class="src">出處：岱爺秘技 1、3、4</p>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="numbers">
+  <div class="wrap">
+    <div class="eyebrow">第六課</div>
+    <h2>把這幾個數字背起來</h2>
+    <p class="lede">KD 和 RSI 都是 0 到 100 的刻度。拉動下面的滑桿，看看每一段代表什麼。</p>
+
+    <div class="gauge-box">
+      <div class="gauge-ticks">
+        <span>0</span><span>20</span><span>30</span><span>80</span><span>90</span><span>100</span>
+      </div>
+      <div class="gauge-track"></div>
+      <input type="range" id="gauge" min="0" max="100" value="25" aria-label="KD / RSI 數值">
+      <div class="gauge-read">
+        <span class="gauge-num" id="gnum">25</span>
+        <span class="gauge-verdict" id="gverdict"></span>
+        <span class="gauge-advice" id="gadvice"></span>
+      </div>
+    </div>
+
+    <div class="scroll-x">
+    <table class="tbl">
+      <tr><th style="width:26%">數值區間</th><th style="width:22%">狀態</th><th>意思</th></tr>
+      <tr><td><b>低於 20</b>（甚至 10 以下）</td><td style="color:var(--green)"><b>暴低</b></td><td>市場極度恐慌、股價大跳水。這是撿便宜勝率最高的位置。</td></tr>
+      <tr><td><b>20 – 30</b></td><td style="color:var(--green)"><b>低檔</b></td><td>已經進入便宜區，可以開始準備、分批進場。</td></tr>
+      <tr><td><b>30 – 80</b></td><td><b>正常</b></td><td>不上不下。這一段不是進出場訊號，看戲就好。</td></tr>
+      <tr><td><b>大於 80</b></td><td style="color:var(--red)"><b>高檔</b></td><td>市場開始熱了。手上有部位的，準備獲利減碼。</td></tr>
+      <tr><td><b>大於 90</b>（RSI）</td><td style="color:var(--red)"><b>暴高</b></td><td>極度危險的過熱區，隨時可能暴跌。千萬不要在這裡追高。</td></tr>
+    </table>
+    </div>
+    <p class="src">出處：岱爺秘技 1、4</p>
+  </div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="trade">
+  <div class="wrap">
+    <div class="eyebrow">第七課</div>
+    <h2>什麼時候買、什麼時候賣</h2>
+
+    <h3 style="font-size:21px;margin-top:34px;">日 KD / 日 RSI ── 短線的買賣點</h3>
+    <div class="callout">
+      <strong>進場：買便宜</strong>
+      <p>當<b>日 KD 跌到極低檔</b>（App 上通常顯示成低檔的綠色區），代表市場正在恐慌、股價大跳水。
+      這種時候進場撿便宜，勝率最高。</p>
+    </div>
+    <div class="callout warn">
+      <strong>出場：賣昂貴</strong>
+      <p>當<b>日 RSI 衝到極高檔</b>（顯示成紅色的爆高區），代表全市場都在瘋狂搶買。
+      這時候就是趁熱鬧把股票賣給別人、獲利了結的時機。</p>
+    </div>
+
+    <h3 style="font-size:21px;margin-top:44px;">月 KD ── 長線的位階</h3>
+    <p>
+      同樣的指標，換成<b>月線</b>來看，意義完全不同：日線看的是幾週到幾個月的買賣點，
+      <b>月線看的是好幾年的景氣大趨勢</b>。
+    </p>
+    <div class="scroll-x">
+    <table class="tbl">
+      <tr><th style="width:34%">月 KD 訊號</th><th>代表什麼</th></tr>
+      <tr><td><b>黃金交叉向上</b></td><td>長達數年的多頭大牛市可能開始了。抱緊，不要輕易被洗下車。</td></tr>
+      <tr><td><b>死亡交叉向下</b></td><td>長線進入空頭。底在哪裡沒人知道，最好減碼、<b>現金為王</b>。</td></tr>
+    </table>
+    </div>
+
+    <h3 style="font-size:21px;margin-top:44px;">鈍化 ── 新手最常在這裡畢業</h3>
+    <figure>
+      <img src="assets/blunt.jpg" alt="儀表板指針衝到極限位置卡住不動">
+      <figcaption>指標已經破錶，股價卻還在繼續衝</figcaption>
+    </figure>
+    <p>
+      「鈍化」是指：指標已經飆到 80 以上（或跌到 20 以下），<b>但股價還在繼續往同方向狂奔</b>，
+      指標就卡在極端值那裡，上不去也下不來。就像時速已經破錶，車卻還在加速。
+    </p>
+    <div class="callout warn">
+      <strong>新手最容易犯的錯</strong>
+      <p>看到「高檔鈍化」，以為股價太貴了跑去<b>放空</b>賭它跌 → 結果它繼續漲停，被軋空到畢業。</p>
+      <p>看到「低檔鈍化」，以為夠便宜了跑去<b>接刀</b> → 結果它一路破底，愈攤愈平。</p>
+      <p><b>解法只有一個：做波段一定要設 3%～5% 的停損，看錯就跑。</b>停損不是認輸，是買回你下一次的機會。</p>
+    </div>
+
+    <h3 style="font-size:21px;margin-top:44px;">KD 背離 ── 反彈的前兆</h3>
+    <figure>
+      <img src="assets/divergence.jpg" alt="皮球連續彈跳，一次比一次彈得低">
+      <figcaption>價格又破底，但下跌的力道已經一次比一次弱</figcaption>
+    </figure>
+    <p>
+      想像股價是一顆往下掉的皮球。這一次它<b>又砸出了一個更低的價格</b>（跌破前低），
+      但 KD 指標（也就是下跌的力道）<b>卻沒有比上一次更低</b>。
+    </p>
+    <p>
+      這叫「<b>底部背離</b>」，代表<b>賣壓已經沒力了</b>——大家想賣的都賣完了。
+      皮球快要反彈，通常是波段低點、也就是起漲點出現的強烈訊號。
+    </p>
+    <p class="src">出處：岱爺秘技 1、4、9、30</p>
+  </div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="traps">
+  <div class="wrap">
+    <div class="eyebrow">第八課</div>
+    <h2>四個新手一定會踩的坑</h2>
+    <p class="lede">前面講的是怎麼賺。這一段講的是怎麼不要輸掉入場資格。</p>
+
+    <div class="trap">
+      <h3>坑一：新聞喊最大聲的時候追高</h3>
+      <p>散戶最典型的動作，就是在新聞狂放利多、股價已經衝到極度過熱時，怕買不到而瘋狂追高，結果剛好接到主力倒出來的貨。</p>
+      <p class="eg">就像看到大家在排隊搶限量球鞋，不管價格已經被炒到天價還硬要跟風，熱潮一退就慘賠。</p>
+    </div>
+
+    <div class="trap">
+      <h3>坑二：套牢後捨不得停損，被迫變成「長期投資」</h3>
+      <p>買錯了不認，抱著等它回來——最後不是投資，是無奈。真正的長期投資是一開始就決定要抱十年，不是套牢之後才改口。</p>
+      <p class="eg">主力的節奏正好相反：低檔沒人注意時慢慢吃貨 → 拉高作價吸引散戶追 → 高檔把籌碼倒給你。</p>
+    </div>
+
+    <div class="trap">
+      <h3>坑三：買到紅海、低價競爭的產業</h3>
+      <p>沒有技術門檻、又要跟有國家補助的對手打價格戰的產業，獲利根本開不出來，股價只會一路向下。</p>
+      <p class="eg">如果隔壁的競爭對手可以天天賠錢賣東西跟你搶生意，你的公司遲早撐不住——這種股票別碰。</p>
+    </div>
+
+    <div class="trap">
+      <h3>坑四：被「一次性處分獲利」騙到</h3>
+      <p>看到某檔股票某一季 EPS 突然爆高、殖利率超香，先查清楚錢從哪來。如果是<b>賣掉廠房或土地</b>的一次性收入、本業根本沒起色，股價怎麼被炒上去，最後就會怎麼跌回原點。</p>
+      <p class="eg">一家連年虧損的餐廳，今年因為賣掉店面拿了一大筆錢發紅利——但它以後沒店面了，要拿什麼賺錢？</p>
+    </div>
+    <p class="src">出處：岱爺秘技 16、17、36、37</p>
+  </div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="recap">
+  <div class="wrap">
+    <div class="eyebrow">帶走這張清單</div>
+    <h2>你的第一次進場，照這個順序做</h2>
+    <p class="lede">可以直接勾選。全部勾完再下單，不會比較慢，但會比較安全。</p>
+
+    <ul class="check">
+      <li><label><input type="checkbox"><span>我這筆錢是<b>三年內不會用到</b>的閒錢，不是生活費、不是借來的。</span></label></li>
+      <li><label><input type="checkbox"><span>我的第一檔選的是 <b>ETF</b>，不是個股。</span></label></li>
+      <li><label><input type="checkbox"><span>我知道自己買的是<b>哪一種</b> ETF（市值型／高股息／主動型），也知道要用什麼標準檢查它。</span></label></li>
+      <li><label><input type="checkbox"><span>如果是高股息型，我查過它<b>過去 10 年</b>的平均殖利率落在 5%～10%。</span></label></li>
+      <li><label><input type="checkbox"><span>我查過它<b>目前</b>的配息月份與頻率（不是照舊資料）。</span></label></li>
+      <li><label><input type="checkbox"><span>我看過<b>日 KD</b>：現在在低檔（30 以下），不是在 80 以上追高。</span></label></li>
+      <li><label><input type="checkbox"><span>我看過<b>月 KD</b>：長線位階不是剛死亡交叉往下。</span></label></li>
+      <li><label><input type="checkbox"><span>我打算<b>分批買</b>，不是一次全押。</span></label></li>
+      <li><label><input type="checkbox"><span>我已經想好<b>看錯要在哪裡停損</b>（波段 3%～5%），而且會真的執行。</span></label></li>
+      <li><label><input type="checkbox"><span>我沒有是因為「新聞在喊」「朋友說很賺」才買。</span></label></li>
+    </ul>
+
+    <div class="callout">
+      <strong>最後一件事</strong>
+      <p>投資最難的從來不是找到方法，是<b>在該執行的時候真的執行</b>。
+      上面每一條都很簡單，但實際上場的時候，貪心和恐懼會讓你全部忘光。
+      所以把這張清單留著——不是看一次，是<b>每次下單前看一次</b>。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>內容來源</b>｜整理自 CMoney 股市爆料同學會「岱爺秘技」系列 49 集，集數標註於各章末。比喻與編排為本頁作者所加。</p>
+    <p><b>免責聲明</b>｜本頁為個人學習筆記與觀念分享，<b>不構成任何投資建議</b>。文中提及的指標門檻、篩選條件與配息組合方式，皆為原課程之教學範例，不保證未來績效。ETF 的配息政策、成分股與殖利率會隨時間變動，實際投資前請自行至發行機構或券商查證最新資料。投資有風險，盈虧請自負。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var zones = [
+    { max: 19,  name: '暴低',  color: 'var(--green)', advice: '極度恐慌區。這是撿便宜勝率最高的位置，可以開始分批進場。' },
+    { max: 29,  name: '低檔',  color: 'var(--green)', advice: '已經進入便宜區。準備進場，但記得分批，不要一次全押。' },
+    { max: 79,  name: '正常',  color: 'var(--muted)', advice: '不上不下。這一段沒有明確訊號，不必急著動作。' },
+    { max: 89,  name: '高檔',  color: 'var(--red)',   advice: '市場開始熱了。手上有部位的，可以準備獲利減碼。' },
+    { max: 100, name: '暴高',  color: 'var(--red)',   advice: '極度危險的過熱區，隨時可能暴跌。千萬不要在這裡追高。' }
+  ];
+
+  var slider  = document.getElementById('gauge');
+  var num     = document.getElementById('gnum');
+  var verdict = document.getElementById('gverdict');
+  var advice  = document.getElementById('gadvice');
+
+  function render() {
+    var v = Number(slider.value);
+    var z = zones.find(function (zone) { return v <= zone.max; });
+    num.textContent = v;
+    num.style.color = z.color;
+    verdict.textContent = z.name;
+    verdict.style.color = z.color;
+    advice.textContent = z.advice;
+  }
+
+  slider.addEventListener('input', render);
+  render();
+})();
+</script>
+
+</body>
+</html>
